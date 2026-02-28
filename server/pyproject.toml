@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "secondbrain-server"
+version = "0.1.0"
+description = "SecondBrain MCP Server — offline-first productivity copilot brain"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.104",
+    "uvicorn[standard]>=0.24",
+    "pydantic>=2.5",
+    "python-dotenv>=1.0",
+    "chromadb>=0.4",
+    "networkx>=3.2",
+    "langchain-core>=0.1",
+    "langchain-community>=0.0.10",
+    "langchain-openai>=0.0.5",
+    "tiktoken>=0.5",
+    "html2text>=2024.2",
+    "python-multipart>=0.0.6",
+    "mcp>=0.1",
+    "httpx>=0.25",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.1",
+    "mypy>=1.7",
+]
+research = [
+    "tavily-python>=0.3",
+    "exa-py>=1.0",
+    "duckduckgo-search>=4.0",
+    "wikipedia>=1.4",
+]
+email = [
+    "google-auth-oauthlib>=1.0",
+    "google-api-python-client>=2.0",
+]
+pdf = [
+    "docling>=0.1",
+]

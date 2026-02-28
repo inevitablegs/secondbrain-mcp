@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "${SERVER_PORT:-8000}:8000"
+      - "${MCP_HTTP_PORT:-8765}:8765"
+    volumes:
+      - ./storage:/app/storage
+      - ./server/logs:/app/logs
+    env_file:
+      - .env
+    environment:
+      - CHROMA_PERSIST_DIR=/app/storage/vector_db
+      - GRAPH_PERSIST_DIR=/app/storage/graph_db
+      - MARKDOWN_STORE_DIR=/app/storage/markdown
+      - BLOB_STORE_DIR=/app/storage/documents
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Optional: Ollama sidecar for local inference
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+    profiles:
+      - local-inference
+
+volumes:
+  ollama_data:

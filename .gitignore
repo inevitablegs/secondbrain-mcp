@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+
+# Node / Client
+node_modules/
+client/dist/
+client/.next/
+
+# Rust / Tauri
+client/src-tauri/target/
+
+# Environment
+.env
+.env.local
+*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Storage runtime data
+storage/vector_db/
+storage/graph_db/
+storage/markdown/
+storage/documents/
+storage/embeddings/
+storage/backups/
+
+# Logs
+server/logs/*.log
+*.log
+
+# Secrets
+credentials.json
+token.json
+*.pem
+*.key

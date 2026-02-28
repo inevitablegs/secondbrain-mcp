@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Task Schemas",
+  "definitions": {
+    "Task": {
+      "type": "object",
+      "required": ["task_id", "title", "status"],
+      "properties": {
+        "task_id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "done", "cancelled"] },
+        "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+        "assignee": { "type": "string" },
+        "due_date": { "type": "string", "format": "date" },
+        "source_document_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "TaskList": {
+      "type": "object",
+      "properties": {
+        "tasks": { "type": "array", "items": { "$ref": "#/definitions/Task" } },
+        "total": { "type": "integer" }
+      }
+    }
+  }
+}

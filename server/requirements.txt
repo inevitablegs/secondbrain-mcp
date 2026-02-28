@@ -1,0 +1,35 @@
+# Core
+fastapi>=0.104
+uvicorn[standard]>=0.24
+pydantic>=2.5
+python-dotenv>=1.0
+python-multipart>=0.0.6
+httpx>=0.25
+
+# AI / ML
+chromadb>=0.4
+networkx>=3.2
+langchain-core>=0.1
+langchain-community>=0.0.10
+langchain-openai>=0.0.5
+tiktoken>=0.5
+
+# MCP
+mcp>=0.1
+
+# Utilities
+html2text>=2024.2
+
+# Research (optional)
+tavily-python>=0.3
+exa-py>=1.0
+duckduckgo-search>=4.0
+wikipedia>=1.4
+openai>=1.6
+
+# Email (optional)
+google-auth-oauthlib>=1.0
+google-api-python-client>=2.0
+
+# PDF (optional)
+# docling>=0.1

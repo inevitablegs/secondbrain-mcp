@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-brand: 59 130 246;
+  }
+
+  body {
+    @apply bg-gray-950 text-gray-100;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-600;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-gray-800 bg-gray-900/50 p-4 backdrop-blur;
+  }
+
+  .btn-primary {
+    @apply rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white
+           transition-colors hover:bg-brand-700 active:bg-brand-800
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply rounded-lg border border-gray-700 bg-gray-800 px-4 py-2 text-sm
+           font-medium text-gray-200 transition-colors hover:bg-gray-700
+           active:bg-gray-600;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-gray-700 bg-gray-800/50 px-3 py-2
+           text-sm text-gray-100 placeholder-gray-500 outline-none
+           transition-colors focus:border-brand-500 focus:ring-1 focus:ring-brand-500;
+  }
+
+  .prose-invert {
+    @apply text-gray-300;
+  }
+  .prose-invert h1,
+  .prose-invert h2,
+  .prose-invert h3 {
+    @apply text-gray-100;
+  }
+  .prose-invert a {
+    @apply text-brand-400 hover:text-brand-300;
+  }
+  .prose-invert code {
+    @apply rounded bg-gray-800 px-1 py-0.5 text-brand-300;
+  }
+  .prose-invert pre {
+    @apply rounded-lg bg-gray-800 p-4;
+  }
+}
